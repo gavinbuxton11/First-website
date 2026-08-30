@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gavin — Websites, Made With Family Hands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf3e7;
+    --paper-warm:#f6e9d6;
+    --ink:#3b2a1e;
+    --ink-soft:#6b5642;
+    --green:#4b6b4e;
+    --green-deep:#37502f;
+    --rust:#c1573a;
+    --honey:#e8b84b;
+    --cream-card:#fffaf1;
+    --line:#e2d2b6;
+    --display:'Fraunces',serif;
+    --body:'Karla',sans-serif;
+    --hand:'Caveat',cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(59,42,30,0.05) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  ::selection{background:var(--honey);color:var(--ink);}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,243,231,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px dashed var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 32px;max-width:1120px;margin:0 auto;
+  }
+  .nav-mark{
+    font-family:var(--display);font-weight:600;font-size:19px;
+    display:flex;align-items:center;gap:10px;color:var(--green-deep);
+  }
+  .nav-mark .heart{color:var(--rust);font-size:16px;}
+  .nav-links{display:flex;gap:26px;font-size:14px;font-weight:600;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--rust);}
+  @media (max-width:640px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:76px 0 60px;position:relative;}
+  .hero-inner{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:52px;align-items:center;
+  }
+  @media (max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+
+  .hero-eyebrow{
+    font-family:var(--hand);font-size:22px;color:var(--rust);margin-bottom:6px;
+    transform:rotate(-2deg);display:inline-block;
+  }
+  h1.hero-title{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(36px,5vw,58px);
+    line-height:1.08;letter-spacing:-0.01em;color:var(--ink);
+    margin-bottom:20px;
+  }
+  h1.hero-title em{font-style:italic;color:var(--green-deep);font-weight:500;}
+  .hero-sub{
+    font-size:17.5px;line-height:1.65;color:var(--ink-soft);max-width:46ch;margin-bottom:30px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--body);font-weight:700;font-size:15px;
+    padding:14px 24px;border-radius:100px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--rust);color:#fffaf1;box-shadow:0 4px 0 var(--green-deep);}
+  .btn-primary:hover{box-shadow:0 6px 0 var(--green-deep);}
+  .btn-ghost{border:2px solid var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+
+  /* polaroid photo stack */
+  .photo-stack{position:relative;height:380px;}
+  .polaroid{
+    position:absolute;background:#fff;padding:14px 14px 44px;
+    box-shadow:0 10px 24px rgba(59,42,30,0.18);
+    width:64%;
+  }
+  .polaroid .frame{
+    background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%);
+    aspect-ratio:1/1;width:100%;position:relative;overflow:hidden;
+  }
+  .polaroid .frame svg{width:100%;height:100%;}
+  .polaroid figcaption{
+    font-family:var(--hand);font-size:19px;color:var(--ink-soft);
+    text-align:center;margin-top:10px;
+  }
+  .p1{top:0;left:4%;transform:rotate(-6deg);z-index:2;}
+  .p2{top:14%;right:2%;transform:rotate(5deg);z-index:1;width:56%;}
+  .tape{
+    position:absolute;width:70px;height:26px;background:rgba(232,184,75,0.55);
+    top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    box-shadow:0 2px 4px rgba(0,0,0,0.08);
+  }
+
+  .hero-strip{
+    margin-top:56px;display:flex;gap:0;flex-wrap:wrap;
+    border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);
+    padding:16px 0;
+  }
+  .hero-strip-item{
+    flex:1;min-width:140px;text-align:center;padding:6px 12px;
+    border-right:1px dashed var(--line);
+  }
+  .hero-strip-item:last-child{border-right:none;}
+  .hero-strip-item b{display:block;font-family:var(--display);font-size:22px;color:var(--green-deep);}
+  .hero-strip-item span{font-size:12px;color:var(--ink-soft);}
+
+  /* ---------- SECTION LABELS ---------- */
+  .section{padding:80px 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 50px;}
+  .section-eyebrow{font-family:var(--hand);font-size:20px;color:var(--rust);display:inline-block;transform:rotate(-1.5deg);margin-bottom:6px;}
+  h2.section-title{
+    font-family:var(--display);font-weight:600;font-size:clamp(26px,3.2vw,38px);
+    letter-spacing:-0.01em;color:var(--ink);
+  }
+  .section-sub{margin-top:12px;color:var(--ink-soft);font-size:15.5px;line-height:1.6;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:800px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--cream-card);padding:30px 26px;border-radius:18px;
+    border:1px solid var(--line);position:relative;
+    box-shadow:0 6px 0 var(--line);
+  }
+  .service-icon{
+    width:46px;height:46px;border-radius:50%;background:var(--green);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+    color:#fffaf1;font-family:var(--display);font-weight:600;font-size:18px;
+  }
+  .service-card h3{font-family:var(--display);font-weight:600;font-size:20px;margin-bottom:10px;color:var(--ink);}
+  .service-card p{font-size:14.8px;line-height:1.65;color:var(--ink-soft);}
+
+  /* ---------- PROCESS ---------- */
+  .process-row{
+    display:grid;grid-template-columns:64px 1fr;gap:20px;
+    padding:26px 0;position:relative;
+  }
+  .process-row:not(:last-child){border-bottom:1px dashed var(--line);}
+  .process-num{
+    width:44px;height:44px;border-radius:50%;background:var(--honey);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink);
+  }
+  .process-body h3{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:6px;color:var(--ink);}
+  .process-body p{font-size:15px;line-height:1.6;color:var(--ink-soft);max-width:56ch;}
+  .process-time{font-family:var(--hand);font-size:17px;color:var(--rust);margin-top:6px;}
+
+  /* ---------- PRICING (recipe card) ---------- */
+  .pricing-wrap{display:flex;justify-content:center;}
+  .recipe-card{
+    background:var(--cream-card);border:2px dashed var(--green);border-radius:6px;
+    max-width:420px;width:100%;padding:36px 34px 30px;position:relative;
+    box-shadow:0 10px 30px rgba(59,42,30,0.12);
+  }
+  .recipe-badge{
+    position:absolute;top:-18px;right:24px;
+    background:var(--rust);color:#fffaf1;font-family:var(--hand);font-size:20px;
+    padding:6px 18px;border-radius:100px;transform:rotate(4deg);
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+  .recipe-title{font-family:var(--hand);font-size:16px;color:var(--ink-soft);letter-spacing:0.04em;text-transform:uppercase;text-align:center;margin-bottom:4px;}
+  .recipe-name{font-family:var(--display);font-weight:600;font-size:26px;text-align:center;color:var(--ink);margin-bottom:18px;}
+  .recipe-price{
+    text-align:center;font-family:var(--display);font-weight:700;font-size:52px;color:var(--green-deep);
+    margin-bottom:2px;
+  }
+  .recipe-price span{font-size:16px;font-weight:500;color:var(--ink-soft);font-family:var(--body);}
+  .recipe-note{text-align:center;font-family:var(--hand);font-size:19px;color:var(--rust);margin-bottom:22px;}
+  .recipe-list{list-style:none;font-size:15px;line-height:2.1;color:var(--ink-soft);margin-bottom:26px;}
+  .recipe-list li{display:flex;align-items:baseline;gap:10px;}
+  .recipe-list li::before{content:"✓";color:var(--green);font-weight:700;}
+  .recipe-cta{
+    display:block;text-align:center;background:var(--rust);color:#fffaf1;
+    font-weight:700;padding:15px;border-radius:100px;text-decoration:none;
+    box-shadow:0 4px 0 var(--green-deep);transition:transform .15s;
+  }
+  .recipe-cta:hover{transform:translateY(-2px);}
+  .recipe-footnote{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:14px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1fr 1.25fr;gap:52px;align-items:center;}
+  @media (max-width:800px){.about{grid-template-columns:1fr;}}
+  .about-frame{
+    border-radius:16px;background:linear-gradient(160deg,var(--honey),var(--rust));
+    aspect-ratio:4/5;position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(59,42,30,0.18);
+    transform:rotate(-2deg);
+  }
+  .about-frame svg{width:100%;height:100%;}
+  .about-copy .hand-note{font-family:var(--hand);font-size:24px;color:var(--rust);margin-bottom:10px;}
+  .about-copy p{font-size:16px;line-height:1.75;color:var(--ink-soft);margin-bottom:16px;max-width:56ch;}
+  .about-copy p b{color:var(--ink);}
+  .about-stats{display:flex;gap:32px;margin-top:22px;flex-wrap:wrap;}
+  .about-stat b{display:block;font-family:var(--display);font-size:24px;color:var(--green-deep);font-weight:700;}
+  .about-stat span{font-size:12px;color:var(--ink-soft);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--green-deep);color:#f6efdf;padding:70px 0 34px;border-radius:36px 36px 0 0;margin-top:20px;}
+  .footer-cta{text-align:center;margin-bottom:56px;}
+  .footer-cta .hand-note{font-family:var(--hand);font-size:24px;color:var(--honey);margin-bottom:10px;}
+  .footer-cta h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.6vw,40px);margin-bottom:24px;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+    border-top:1px dashed rgba(246,239,223,0.3);padding-top:22px;
+    font-size:12.5px;color:#c9d9c5;
+  }
+  .footer-bottom a{text-decoration:none;color:#f6efdf;margin-right:18px;font-weight:600;}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="heart">♥</span>Gavin's Web Shop</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="hero-eyebrow">hi, I'm Gavin —</span>
+      <h1 class="hero-title">A website built like it's <em>for family</em>, not a client number.</h1>
+      <p class="hero-sub">No agency, no account managers, no upsells. Just me, building your site by hand, at a price that doesn't make you wince — the way I'd want to be treated if I were hiring someone.</p>
+      <div class="hero-ctas">
+        <a href="mailto:gavinbuxton11@gmail.com" class="btn btn-primary">Let's build yours →</a>
+        <a href="#pricing" class="btn btn-ghost">See the price</a>
+      </div>
+    </div>
+
+    <div class="photo-stack">
+      <figure class="polaroid p2">
+        <div class="frame">
+          <svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#4b6b4e"/>
+            <circle cx="100" cy="80" r="34" fill="#fbf3e7" opacity="0.9"/>
+            <rect x="60" y="120" width="80" height="50" rx="10" fill="#fbf3e7" opacity="0.9"/>
+          </svg>
+        </div>
+        <figcaption>the finished site</figcaption>
+      </figure>
+      <figure class="polaroid p1">
+        <span class="tape"></span>
+        <div class="frame">
+          <svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#c1573a"/>
+            <path d="M20 160 L80 90 L120 130 L180 60" stroke="#fbf3e7" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <circle cx="180" cy="60" r="10" fill="#e8b84b"/>
+          </svg>
+        </div>
+        <figcaption>building it, together</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-strip">
+      <div class="hero-strip-item"><b>$399</b><span>ONE FLAT PRICE</span></div>
+      <div class="hero-strip-item"><b>3–5 days</b><span>DOOR TO DOOR</span></div>
+      <div class="hero-strip-item"><b>1</b><span>PERSON WHO ANSWERS THE PHONE</span></div>
+      <div class="hero-strip-item"><b>0</b><span>SURPRISE FEES</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">what you get</span>
+      <h2 class="section-title">Everything a website needs, nothing it doesn't</h2>
+      <p class="section-sub">One person handling the whole thing means nothing gets lost between departments — because there aren't any.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">1</div>
+        <h3>Design that's actually yours</h3>
+        <p>Built around your business, your photos, your words — not a theme with your logo pasted on top.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">2</div>
+        <h3>A site that just works</h3>
+        <p>Loads fast, looks right on every phone, and won't quietly break the week after it launches.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">3</div>
+        <h3>Real help after launch</h3>
+        <p>Questions get answered by me, not a ticket queue. Small updates are a text away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process" style="background:var(--paper-warm);border-radius:36px;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">how it comes together</span>
+      <h2 class="section-title">Five days, start to finish</h2>
+    </div>
+    <div class="process">
+      <div class="process-row">
+        <div class="process-num">1</div>
+        <div class="process-body">
+          <h3>We talk it through</h3>
+          <p>A real conversation about your business and what you need the site to do — no forms to fill out alone.</p>
+          <div class="process-time">Day 1</div>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="process-num">2</div>
+        <div class="process-body">
+          <h3>You see a first draft</h3>
+          <p>A real preview with your content in it, so you're reacting to your actual site, not a mockup.</p>
+          <div class="process-time">Day 2</div>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="process-num">3</div>
+        <div class="process-body">
+          <h3>I build the whole thing</h3>
+          <p>Every page, tested on phones, tablets, and laptops — the way your customers will actually see it.</p>
+          <div class="process-time">Days 3–4</div>
+        </div>
+      </div>
+      <div class="process-row">
+        <div class="process-num">4</div>
+        <div class="process-body">
+          <h3>It goes live — and it's yours</h3>
+          <p>Set up correctly on your domain, with a plain-English handoff so you're never locked out of your own site.</p>
+          <div class="process-time">Day 5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">the honest price</span>
+      <h2 class="section-title">One package. One fair number.</h2>
+      <p class="section-sub">No tiers designed to upsell you, no "starting at." This is what it costs.</p>
+    </div>
+    <div class="pricing-wrap">
+      <div class="recipe-card">
+        <span class="recipe-badge">our best deal</span>
+        <div class="recipe-title">the family price</div>
+        <div class="recipe-name">Full Website</div>
+        <div class="recipe-price">$399 <span>flat</span></div>
+        <div class="recipe-note">ready in 3–5 business days</div>
+        <ul class="recipe-list">
+          <li>Custom design, no template</li>
+          <li>Mobile-first build</li>
+          <li>Contact form + map</li>
+          <li>2 rounds of revisions</li>
+          <li>A real person to call</li>
+        </ul>
+        <a href="mailto:gavinbuxton11@gmail.com" class="recipe-cta">Start my site</a>
+        <div class="recipe-footnote">No deposits held hostage. No fine print.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" style="background:var(--paper-warm);border-radius:36px;">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-frame">
+        <svg viewBox="0 0 300 375" width="100%" height="100%">
+          <rect width="300" height="375" fill="none"/>
+          <circle cx="150" cy="150" r="60" fill="#fbf3e7" opacity="0.85"/>
+          <path d="M100 260 Q150 200 200 260" fill="none" stroke="#fbf3e7" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+          <text x="150" y="345" fill="#fbf3e7" font-family="Caveat" font-size="22" text-anchor="middle">- Gavin</text>
+        </svg>
+      </div>
+      <div class="about-copy">
+        <div class="hand-note">a note from me —</div>
+        <p><b>I built this business the way I'd want to be treated as a customer:</b> fairly priced, honestly explained, and handled by someone who actually picks up the phone.</p>
+        <p>No junior staff, no offshore team, no markup to pay for an office. Just careful, hands-on work — because a website should feel like it was made <b>for</b> you, not sold <b>to</b> you.</p>
+        <div class="about-stats">
+          <div class="about-stat"><b>40+</b><span>SITES BUILT</span></div>
+          <div class="about-stat"><b>5 days</b><span>AVERAGE TURNAROUND</span></div>
+          <div class="about-stat"><b>$399</b><span>NO MATTER WHAT</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-cta">
+      <div class="hand-note">ready when you are —</div>
+      <h2>Let's build your site<br>this week.</h2>
+      <a href="mailto:gavinbuxton11@gmail.com" class="btn btn-primary">gavinbuxton11@gmail.com →</a>
+      <p style="margin-top:18px;font-size:15px;color:#c9d9c5;">or call/text <a href="tel:7083005633" style="color:#f6efdf;font-weight:700;text-decoration:none;">708-300-5633</a></p>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Gavin's Web Shop. Built by hand, priced fair.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.section');
+  reveals.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
